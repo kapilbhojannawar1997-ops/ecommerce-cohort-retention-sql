@@ -7,17 +7,26 @@ This repository provides SQL analytical scripts for measuring user retention, mo
 - **Monthly Acquisition Cohorts**: Groups customers by their initial signup/first purchase month to track retention decay curves over Month 0 to Month 12.
 - **Repeat Purchase Rate (RPR)**: Calculates 30-day, 60-day, and 90-day repurchase frequencies among customer cohorts.
 - **Conversion Funnel Analysis**: Measures user conversion and drop-off percentages across standard funnel stages:
-  1. `Page View`
-  2. `Product View`
-  3. `Add to Cart`
-  4. `Checkout Initiated`
-  5. `Order Placed / Payment Completed`
+  1. Page View
+  2. Product View
+  3. Add to Cart
+  4. Checkout Initiated
+  5. Order Placed / Payment Completed
 
-## Repository Structure
-- `sql/cohort_retention.sql`: Comprehensive SQL queries utilizing CTEs and window functions for cohort retention matrix, repeat purchase rate, and funnel conversion tracking.
-- `README.md`: Project description, methodologies, and metric definitions.
+## Python ETL Pipeline
 
-## Key SQL Insights & Metrics
-1. **Cohort Matrix Output**: Standardized grid displaying percentage of active returning users per cohort month.
-2. **Funnel Drop-off Identification**: Pinpoints specific checkout friction points where conversion rates decline.
-3. **Customer Lifetime Value (LTV) Indicators**: Correlates early repeat purchase behavior with 6-month historical customer spending.
+### Prerequisites
+Install the required dependencies using pandas and numpy:
+```bash
+pip install pandas numpy
+```
+
+### Usage
+Run the Python ETL pipeline script `src/cohort_etl.py`:
+```bash
+python src/cohort_etl.py
+```
+
+### Input and Output File Paths
+- **Input File**: `data/orders.csv` (or built-in sample fallback)
+- **Output File**: `data/cohort_retention_matrix.csv`
